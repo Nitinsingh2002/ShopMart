@@ -1,0 +1,24 @@
+# App settings with secrets
+# App settings with secrets
+ShoapMart backend/appsettings.json
+ShoapMart backend/appsettings.*.json
+ # Ignore build output
+bin/
+obj/
+
+
+hoapMart backend/bin/
+appsettings.json
+appsettings.*.json
+
+
+
+
+
+
+
+
+
+
+
+ 
