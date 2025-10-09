@@ -1,35 +1,41 @@
-🛒 ShopSmart
+# ShopSmart
 
-ShopSmart is a modern, full-stack e-commerce web application built for a seamless shopping experience.
-It provides secure authentication, role-based access control, and user-friendly address management.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Angular](https://img.shields.io/badge/Angular-%23DD0031.svg?&logo=angular&logoColor=white)](https://angular.io/)
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-6DA55F?style=for-the-badge&logo=asp.net&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet)
+[![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server/)
 
-| Layer               Technology            |
-| :----------------  -------------------- |
-| 🖥️ Frontend       | Angular               |
-| ⚙️ Backend        | ASP.NET Core Web API  |
-| 🗄️ Database       | SQL Server            |
-| 🔐 Authentication | ASP.NET Core Identity |
-| ☁️ Architecture   | RESTful API           |
+ShopSmart is a modern, full-stack e-commerce web application designed for a seamless and secure shopping experience. It features robust authentication, role-based access control (RBAC), and intuitive address management for users.
 
-API
-🚧 Project Status
+## Tech Stack
 
-🧩 Under Active Development
-🔨 Core backend modules (Authentication, Roles, Address Management) completed
+| Layer              | Technology                  |
+|--------------------|-----------------------------|
+| **Frontend**       | Angular                     |
+| **Backend**        | ASP.NET Core Web API        |
+| **Database**       | SQL Server                  |
+| **Authentication** | ASP.NET Core Identity       |
+| **Architecture**   | RESTful API                 |
 
-🔐 Authentication & Role Management
+## Project Status
 
-This module handles user registration, login, and role-based authorization.
+**🧩 Under Active Development**
 
-Entities Overview:
+- 🔨 Core backend modules (Authentication, Roles, Address Management) completed
+- 📱 Frontend integration in progress
+- 🚀 Planned release: Q4 2025
 
-ApplicationUser → Common user info (Email, Password, Name, etc.)
+## Authentication & Role Management
 
-Customer → Customer-specific details (Date of Birth, etc.)
+This module provides secure user registration, login, and role-based authorization using ASP.NET Core Identity.
 
-Vendor → Vendor-specific details (Shop Name, Verification status, etc.)
+### Key Entities
 
-Roles are managed using ASP.NET Identity (Admin, Vendor, User)
+- **ApplicationUser**: Core user information (Email, Password, Name, etc.).
+- **Customer**: Customer-specific details (e.g., Date of Birth).
+- **Vendor**: Vendor-specific details (e.g., Shop Name, Verification Status).
+
+Roles are predefined as **Admin**, **Vendor**, and **User**.
 
 ```mermaid
 erDiagram
@@ -46,39 +52,33 @@ erDiagram
     Customer {
         int Id PK
         string UserId FK
-        DateOfBirth DateTime
-        DefaultShippingAddress string
+        DateTime DateOfBirth
+        string DefaultShippingAddress
     }
     Vendor {
         int Id PK
         string UserId FK
-        ShopName string
-        IsVendorVerified bool
+        string ShopName
+        bool IsVendorVerified
     }
 
     ApplicationUser ||--o{ Customer : "has one"
     ApplicationUser ||--o{ Vendor : "has one"
 ```
 
-🧩 Highlights
-✅ Secure password hashing via ASP.NET Identity
+### Highlights
+- ✅ Secure password hashing with ASP.NET Identity
+- ✅ Role-based API access control for Admin, Vendor, and User
+- ✅ JWT-based authentication for stateless sessions
 
-✅ Role-based API access for Admin, Vendor, and User
+## User & Address Management
 
-✅ JWT-based authentication for stateless sessions
+Users can manage multiple shipping addresses, with support for setting a default address.
 
-🏠 User & Address Management
-This module allows users to manage multiple shipping addresses.
-
-Key Relationships:
-
-One ApplicationUser ➡️ Many Address
-
-Each Address belongs to exactly one user
-
-IsDefault marks the primary shipping address
-
-
+### Key Relationships
+- **One-to-Many**: One `ApplicationUser` has many `Address` entities.
+- Each `Address` belongs to exactly one user.
+- `IsDefault` flag designates the primary shipping address.
 
 ```mermaid
 erDiagram
@@ -107,34 +107,37 @@ erDiagram
     ApplicationUser ||--o{ Address : "has many"
 ```
 
+### Features
+- ➕ Add new addresses
+- ✏️ Update existing addresses
+- ❌ Delete addresses
+- 🔍 Retrieve all addresses for the authenticated user
+- 📍 Automatic management of default shipping address
 
-📦 Features
-➕ Add, ✏️ Update, ❌ Delete user addresses
+All operations are secured via authorization middleware.
 
-🔍 Retrieve all addresses for the authenticated user
+## Upcoming Modules
+- 🛍️ Product Management
+- 🛒 Cart & Checkout
+- 🚚 Order Tracking
+- 🏪 Vendor Dashboard
+- 📊 Admin Analytics Panel
 
-📍 Automatically manage default shipping address
+## Architecture Notes
+- Authentication is handled entirely via ASP.NET Core Identity.
+- Address operations are protected by custom authorization middleware.
+- The design emphasizes scalability, clean architecture, and modular expansion for future features.
 
-🧩 Upcoming Modules
-🛍️ Product Management
+## Contributing
+Contributions are welcome! Please fork the repository and submit a pull request for any improvements.
 
-🛒 Cart & Checkout
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-🚚 Order Tracking
+## Author
+**Nitin Kumar Singh**  
+Full Stack Developer | .NET & Angular  
 
-🏪 Vendor Dashboard
+🌐 [LinkedIn](https://www.linkedin.com/in/nitin-kumar-singh) | [Portfolio](https://nitinsingh.dev)  
 
-📊 Admin Analytics Panel
-
-💡 Notes
-Authentication handled via ASP.NET Identity
-
-Address operations secured through authorization middleware
-
-Designed for scalability, clean architecture, and easy modular expansion
-
-👨‍💻 Author
-Nitin Kumar Singh
-Full Stack Developer | .NET & Angular
-🌐 More updates coming soon...
-
+*More updates coming soon...*
