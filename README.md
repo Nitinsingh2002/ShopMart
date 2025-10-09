@@ -20,6 +20,7 @@ Vendor stores vendor-specific details (Shop Name, Verification status, etc.)
 
 Roles are managed using ASP.NET Identity (Admin, Vendor, User)
 
+
 erDiagram
     ApplicationUser {
         string Id PK
@@ -44,8 +45,9 @@ erDiagram
         IsVendorVerified bool
     }
 
-    ApplicationUser ||--o{ Customer : "has one"
-    ApplicationUser ||--o{ Vendor : "has one"
+     ApplicationUser ||--o{ Customer : "has one"}
+    ApplicationUser ||--o{ Vendor : "has one"}
+
 
 📦 User & Address Management
 
@@ -81,7 +83,7 @@ erDiagram
         bool IsDefault
     }
 
-    ApplicationUser ||--o{ Address : "has many"
+    ApplicationUser ||--o{ Address : "has many"}
 
 ✅ Notes
 
