@@ -9,7 +9,9 @@ namespace ShoapMart.Api.Mappings
         public AutoMapperProfile()
         {
             CreateMap<RegisterRequestDto, ApplicationUser>().ReverseMap();
-            
+            CreateMap<AddressRequestDTO, Address>().ReverseMap();
+            CreateMap<AddressResponseDTO, Address>().ReverseMap();
+            CreateMap<UpdateAddressDTO, Address>().ReverseMap();
         }
     }
 }

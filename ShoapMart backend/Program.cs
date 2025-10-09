@@ -40,6 +40,7 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<ITokenRepository, JwtTokenServices>();
 builder.Services.AddHttpClient<IOTPRepository, OTPService>();
 builder.Services.AddScoped<IEmailRepository, EmailService>();
+builder.Services.AddScoped<IAddressInterface, AddressRepository>();
 
 
 

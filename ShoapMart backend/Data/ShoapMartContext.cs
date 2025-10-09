@@ -12,6 +12,8 @@ namespace ShoapMart.Api.Data
 
         public DbSet<UserOTP> UserOtps { get; set; }
 
+        public DbSet<Address> Addresses { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
