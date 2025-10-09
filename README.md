@@ -1,23 +1,25 @@
-# 🛒 ShopSmart
+🛒 ShopSmart
 
-ShopSmart is a full-stack **e-commerce web application** built with:
-- **Backend:** ASP.NET Core Web API + SQL Server
-- **Frontend:** Angular
+ShopSmart is a full-stack e-commerce web application built with:
+
+Backend: ASP.NET Core Web API + SQL Server
+
+Frontend: Angular
 
 🚧 Project is under development. 🚧
 
----
-
-## 🔐 Authentication & Role Management (Backend)
+🔐 Authentication & Role Management (Backend)
 
 This diagram shows the structure of authentication and role management in the backend:
 
-- `ApplicationUser` stores common user information (Email, Password, Name, etc.)
-- `Customer` stores customer-specific details (Shipping Address, Date of Birth, etc.)
-- `Vendor` stores vendor-specific details (Shop Name, Verification status, etc.)
-- Roles are managed using **ASP.NET Identity** (`Admin`, `Vendor`, `User`)
+ApplicationUser stores common user information (Email, Password, Name, etc.)
 
-```mermaid
+Customer stores customer-specific details (Date of Birth, etc.)
+
+Vendor stores vendor-specific details (Shop Name, Verification status, etc.)
+
+Roles are managed using ASP.NET Identity (Admin, Vendor, User)
+
 erDiagram
     ApplicationUser {
         string Id PK
@@ -41,18 +43,20 @@ erDiagram
         ShopName string
         IsVendorVerified bool
     }
-    
 
+    ApplicationUser ||--o{ Customer : "has one"
+    ApplicationUser ||--o{ Vendor : "has one"
 
 📦 User & Address Management
 
-- The Address entity stores multiple addresses for each user. This is a one-to-many relationship:
+The Address entity stores multiple addresses for each user.
+This is a one-to-many relationship:
 
-- One ApplicationUser can have many Address records.
+One ApplicationUser can have many Address records.
 
-- Each Address belongs to exactly one user.
+Each Address belongs to exactly one user.
 
-- IsDefault indicates the primary shipping address.
+IsDefault indicates the primary shipping address.
 
 erDiagram
     ApplicationUser {
@@ -85,4 +89,4 @@ Users can add, update, delete, and list addresses via the API.
 
 The default address is used for checkout and shipping purposes.
 
-Addresses are linked to users via the UserId foreign key, ensuring only the owner can modify their addresses.
+Addresses are linked to users via the UserId foreign key, ensuring only the owner can modify them.
