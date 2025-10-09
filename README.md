@@ -1,16 +1,17 @@
 🛒 ShopSmart
 
 ShopSmart is a modern, full-stack e-commerce web application built for a seamless shopping experience.
-It includes secure authentication, role-based access, and user-friendly address management.
+It provides secure authentication, role-based access control, and user-friendly address management.
 
-🧠 Tech Stack
-Layer	            Technology
-🖥️ Frontend 	    Angular
-⚙️ Backend	        ASP.NET Core Web API
-🗄️ Database	        SQL Server
-🔐 Authentication	ASP.NET Core Identity
-☁️ Architecture	    RESTful API
+| Layer               Technology            |
+| :----------------  -------------------- |
+| 🖥️ Frontend       | Angular               |
+| ⚙️ Backend        | ASP.NET Core Web API  |
+| 🗄️ Database       | SQL Server            |
+| 🔐 Authentication | ASP.NET Core Identity |
+| ☁️ Architecture   | RESTful API           |
 
+API
 🚧 Project Status
 
 🧩 Under Active Development
@@ -20,15 +21,15 @@ Layer	            Technology
 
 This module handles user registration, login, and role-based authorization.
 
-Entities:
+Entities Overview:
 
-ApplicationUser: Common user info (Email, Password, Name, etc.)
+ApplicationUser → Common user info (Email, Password, Name, etc.)
 
-Customer: Customer-specific details (Date of Birth, etc.)
+Customer → Customer-specific details (Date of Birth, etc.)
 
-Vendor: Vendor-specific details (Shop Name, Verification status, etc.)
+Vendor → Vendor-specific details (Shop Name, Verification status, etc.)
 
-Roles managed via ASP.NET Identity (Admin, Vendor, User)
+Roles are managed using ASP.NET Identity (Admin, Vendor, User)
 
 ```mermaid
 erDiagram
@@ -60,24 +61,24 @@ erDiagram
 ```
 
 🧩 Highlights
+✅ Secure password hashing via ASP.NET Identity
 
-Secure password hashing via ASP.NET Identity
+✅ Role-based API access for Admin, Vendor, and User
 
-Role-based API access for Admin, Vendor, and User
-
-JWT-based authentication for stateless sessions
+✅ JWT-based authentication for stateless sessions
 
 🏠 User & Address Management
-
-This module allows users to manage multiple addresses for delivery and checkout.
+This module allows users to manage multiple shipping addresses.
 
 Key Relationships:
 
 One ApplicationUser ➡️ Many Address
 
-Each Address belongs to one user
+Each Address belongs to exactly one user
 
 IsDefault marks the primary shipping address
+
+
 
 ```mermaid
 erDiagram
@@ -106,32 +107,34 @@ erDiagram
     ApplicationUser ||--o{ Address : "has many"
 ```
 
+
 📦 Features
+➕ Add, ✏️ Update, ❌ Delete user addresses
 
-Add, update, and delete user addresses
+🔍 Retrieve all addresses for the authenticated user
 
-Retrieve all addresses linked to the authenticated user
-
-Automatically manage default shipping address
+📍 Automatically manage default shipping address
 
 🧩 Upcoming Modules
+🛍️ Product Management
 
-✅ Product Management
-✅ Cart & Checkout
-✅ Order Tracking
-✅ Vendor Dashboard
-✅ Admin Analytics Panel
+🛒 Cart & Checkout
+
+🚚 Order Tracking
+
+🏪 Vendor Dashboard
+
+📊 Admin Analytics Panel
 
 💡 Notes
+Authentication handled via ASP.NET Identity
 
-Authentication is handled entirely on the backend via ASP.NET Identity
+Address operations secured through authorization middleware
 
-Address data is validated and secured through authorization middleware
-
-Designed for scalability and modular integration
+Designed for scalability, clean architecture, and easy modular expansion
 
 👨‍💻 Author
-
 Nitin Kumar Singh
 Full Stack Developer | .NET & Angular
 🌐 More updates coming soon...
+
