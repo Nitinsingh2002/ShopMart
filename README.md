@@ -23,7 +23,7 @@ ShopSmart is a modern, full-stack e-commerce web application designed for a seam
 
 - 🔨 Core backend modules (Authentication, Roles, Address Management) completed
 - 📱 Frontend integration in progress
-- 🚀 Planned release: Q4 2025
+
 
 ## Authentication & Role Management
 
@@ -131,13 +131,10 @@ All operations are secured via authorization middleware.
 ## Contributing
 Contributions are welcome! Please fork the repository and submit a pull request for any improvements.
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Author
 **Nitin Kumar Singh**  
 Full Stack Developer | .NET & Angular  
-
-🌐 [LinkedIn](https://www.linkedin.com/in/nitin-kumar-singh) | [Portfolio](https://nitinsingh.dev)  
+ 
 
 *More updates coming soon...*
