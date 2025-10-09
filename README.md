@@ -1,26 +1,35 @@
 🛒 ShopSmart
 
-ShopSmart is a full-stack e-commerce web application built with:
+ShopSmart is a modern, full-stack e-commerce web application built for a seamless shopping experience.
+It includes secure authentication, role-based access, and user-friendly address management.
 
-Backend: ASP.NET Core Web API + SQL Server
+🧠 Tech Stack
+Layer	Technology
+🖥️ Frontend	Angular
+⚙️ Backend	ASP.NET Core Web API
+🗄️ Database	SQL Server
+🔐 Authentication	ASP.NET Core Identity
+☁️ Architecture	RESTful API
+🚧 Project Status
 
-Frontend: Angular
+🧩 Under Active Development
+🔨 Core backend modules (Authentication, Roles, Address Management) completed
 
-🚧 Project is under development. 🚧
+🔐 Authentication & Role Management
 
-🔐 Authentication & Role Management (Backend)
+This module handles user registration, login, and role-based authorization.
 
-This diagram shows the structure of authentication and role management in the backend:
+Entities:
 
-ApplicationUser stores common user information (Email, Password, Name, etc.)
+ApplicationUser: Common user info (Email, Password, Name, etc.)
 
-Customer stores customer-specific details (Date of Birth, etc.)
+Customer: Customer-specific details (Date of Birth, etc.)
 
-Vendor stores vendor-specific details (Shop Name, Verification status, etc.)
+Vendor: Vendor-specific details (Shop Name, Verification status, etc.)
 
-Roles are managed using ASP.NET Identity (Admin, Vendor, User)
+Roles managed via ASP.NET Identity (Admin, Vendor, User)
 
-
+```mermaid
 erDiagram
     ApplicationUser {
         string Id PK
@@ -45,21 +54,31 @@ erDiagram
         IsVendorVerified bool
     }
 
-     ApplicationUser ||--o{ Customer : "has one"}
-    ApplicationUser ||--o{ Vendor : "has one"}
+    ApplicationUser ||--o{ Customer : "has one"
+    ApplicationUser ||--o{ Vendor : "has one"
 
 
-📦 User & Address Management
+🧩 Highlights
 
-The Address entity stores multiple addresses for each user.
-This is a one-to-many relationship:
+Secure password hashing via ASP.NET Identity
 
-One ApplicationUser can have many Address records.
+Role-based API access for Admin, Vendor, and User
 
-Each Address belongs to exactly one user.
+JWT-based authentication for stateless sessions
 
-IsDefault indicates the primary shipping address.
+🏠 User & Address Management
 
+This module allows users to manage multiple addresses for delivery and checkout.
+
+Key Relationships:
+
+One ApplicationUser ➡️ Many Address
+
+Each Address belongs to one user
+
+IsDefault marks the primary shipping address
+
+```mermaid
 erDiagram
     ApplicationUser {
         string Id PK
@@ -83,12 +102,35 @@ erDiagram
         bool IsDefault
     }
 
-    ApplicationUser ||--o{ Address : "has many"}
+    ApplicationUser ||--o{ Address : "has many"
 
-✅ Notes
 
-Users can add, update, delete, and list addresses via the API.
+📦 Features
 
-The default address is used for checkout and shipping purposes.
+Add, update, and delete user addresses
 
-Addresses are linked to users via the UserId foreign key, ensuring only the owner can modify them.
+Retrieve all addresses linked to the authenticated user
+
+Automatically manage default shipping address
+
+🧩 Upcoming Modules
+
+✅ Product Management
+✅ Cart & Checkout
+✅ Order Tracking
+✅ Vendor Dashboard
+✅ Admin Analytics Panel
+
+💡 Notes
+
+Authentication is handled entirely on the backend via ASP.NET Identity
+
+Address data is validated and secured through authorization middleware
+
+Designed for scalability and modular integration
+
+👨‍💻 Author
+
+Nitin Kumar Singh
+Full Stack Developer | .NET & Angular
+🌐 More updates coming soon...
