@@ -4,12 +4,13 @@ ShopSmart is a modern, full-stack e-commerce web application built for a seamles
 It includes secure authentication, role-based access, and user-friendly address management.
 
 🧠 Tech Stack
-Layer	Technology
-🖥️ Frontend	Angular
-⚙️ Backend	ASP.NET Core Web API
-🗄️ Database	SQL Server
+Layer	            Technology
+🖥️ Frontend 	    Angular
+⚙️ Backend	        ASP.NET Core Web API
+🗄️ Database	        SQL Server
 🔐 Authentication	ASP.NET Core Identity
-☁️ Architecture	RESTful API
+☁️ Architecture	    RESTful API
+
 🚧 Project Status
 
 🧩 Under Active Development
@@ -56,7 +57,7 @@ erDiagram
 
     ApplicationUser ||--o{ Customer : "has one"
     ApplicationUser ||--o{ Vendor : "has one"
-
+```
 
 🧩 Highlights
 
@@ -103,7 +104,7 @@ erDiagram
     }
 
     ApplicationUser ||--o{ Address : "has many"
-
+```
 
 📦 Features
 
